@@ -1,0 +1,70 @@
+import java.util.Scanner;
+
+public class DNAAnalyzer {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter DNA sequence: ");
+        String dna = sc.nextLine().toUpperCase();
+
+        int A=0,T=0,G=0,C=0;
+
+        for(int i=0;i<dna.length();i++) {
+
+            char ch=dna.charAt(i);
+
+            if(ch=='A') A++;
+            else if(ch=='T') T++;
+            else if(ch=='G') G++;
+            else if(ch=='C') C++;
+        }
+
+        System.out.println("Count:");
+        System.out.println("A: "+A);
+        System.out.println("T: "+T);
+        System.out.println("G: "+G);
+        System.out.println("C: "+C);
+
+        StringBuilder reverseComplement = new StringBuilder();
+
+        for(int i=dna.length()-1;i>=0;i--) {
+
+            char ch=dna.charAt(i);
+
+            switch(ch) {
+                case 'A': reverseComplement.append('T'); break;
+                case 'T': reverseComplement.append('A'); break;
+                case 'G': reverseComplement.append('C'); break;
+                case 'C': reverseComplement.append('G'); break;
+            }
+
+        }
+
+        System.out.println("Reverse Complement: "+reverseComplement);
+
+        // Performance comparison
+
+        long start1 = System.currentTimeMillis();
+
+        String str="";
+        for(int i=0;i<10000;i++)
+            str += "A";
+
+        long end1 = System.currentTimeMillis();
+
+        long start2 = System.currentTimeMillis();
+
+        StringBuilder sb=new StringBuilder();
+        for(int i=0;i<10000;i++)
+            sb.append("A");
+
+        long end2 = System.currentTimeMillis();
+
+        System.out.println("String time: "+(end1-start1)+" ms");
+        System.out.println("StringBuilder time: "+(end2-start2)+" ms");
+
+    }
+
+}

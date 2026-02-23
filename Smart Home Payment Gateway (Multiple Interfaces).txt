@@ -1,0 +1,43 @@
+interface Electronic {
+
+    void consumePower(int coolingLevel);
+
+}
+
+interface SmartFeature {
+
+    void connectToInternet();
+
+}
+
+class SmartFridge implements Electronic, SmartFeature {
+
+    public void consumePower(int coolingLevel) {
+
+        int powerUsage = coolingLevel * 50;
+        System.out.println("Power usage: " + powerUsage + " watts");
+
+    }
+
+    public void connectToInternet() {
+
+        System.out.println("Smart Fridge connected to Internet");
+        System.out.println("IP Address: 192.168.1.10");
+
+    }
+
+}
+
+public class MainFridge {
+
+    public static void main(String[] args) {
+
+        SmartFridge fridge = new SmartFridge();
+
+        fridge.consumePower(3);
+
+        fridge.connectToInternet();
+
+    }
+
+}

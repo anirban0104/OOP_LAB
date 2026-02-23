@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+class StringProcessor {
+
+    // Recursive reverse
+    String reverseString(String str) {
+
+        // Base case
+        if (str.isEmpty() || str.length() == 1)
+            return str;
+
+        // Recursive step
+        return str.charAt(str.length() - 1)
+                + reverseString(str.substring(0, str.length() - 1));
+    }
+
+    // Recursive vowel count
+    int countVowels(String str) {
+
+        // Base case
+        if (str.isEmpty())
+            return 0;
+
+        char ch = Character.toLowerCase(str.charAt(0));
+
+        int count = (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') ? 1 : 0;
+
+        return count + countVowels(str.substring(1));
+    }
+}
+
+public class Main1 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter string: ");
+        String input = sc.nextLine();
+
+        StringProcessor obj = new StringProcessor();
+
+        System.out.println("Reversed: " + obj.reverseString(input));
+        System.out.println("Vowel count: " + obj.countVowels(input));
+    }
+}

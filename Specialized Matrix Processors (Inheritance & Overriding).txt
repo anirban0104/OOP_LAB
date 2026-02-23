@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+class Matrix {
+    int[][] matrix;
+    int rows, cols;
+
+    Matrix(int[][] matrix, int rows, int cols) {
+        this.matrix = matrix;
+        this.rows = rows;
+        this.cols = cols;
+    }
+
+    void displayProperties() {
+        System.out.println("Rows: " + rows);
+        System.out.println("Columns: " + cols);
+    }
+}
+
+class SquareMatrix extends Matrix {
+
+    SquareMatrix(int[][] matrix, int n) {
+        super(matrix, n, n);
+    }
+
+    void displayProperties() {
+        super.displayProperties();
+
+        int trace = 0;
+        for(int i=0;i<rows;i++) {
+            trace += matrix[i][i];
+        }
+        System.out.println("Trace: "+trace);
+    }
+
+    void checkIdentity() {
+        boolean identity=true;
+
+        for(int i=0;i<rows;i++) {
+            for(int j=0;j<cols;j++) {
+                if(i==j && matrix[i][j]!=1)
+                    identity=false;
+                if(i!=j && matrix[i][j]!=0)
+                    identity=false;
+            }
+        }
+
+        if(identity)
+            System.out.println("It is an Identity Matrix");
+        else
+            System.out.println("Not an Identity Matrix");
+    }
+}
+
+public class Main4 {
+    public static void main(String[] args) {
+
+        Scanner sc=new Scanner(System.in);
+
+        System.out.print("Enter size of square matrix: ");
+        int n=sc.nextInt();
+
+        int[][] matrix=new int[n][n];
+
+        System.out.println("Enter matrix elements:");
+        for(int i=0;i<n;i++)
+            for(int j=0;j<n;j++)
+                matrix[i][j]=sc.nextInt();
+
+        SquareMatrix obj=new SquareMatrix(matrix,n);
+
+        obj.displayProperties();
+        obj.checkIdentity();
+    }
+}
